@@ -18,6 +18,8 @@ test('legacy QR identifiers remain valid only for the original center',()=>{
   assert.equal(studentQr('TOSTADA:'+id,STUDENT_LEGACY,{allowLegacy:true}),id);
   assert.equal(adminQr('TOSTADA:'+id,ADMIN_LEGACY,{allowLegacy:true}),id);
   assert.throws(()=>studentQr('TOSTADA:'+id,'ies-extremadura',{allowLegacy:true}));
+  assert.throws(()=>adminQr('TOSTADA:'+id,'ies-extremadura',{allowLegacy:true}));
+  assert.throws(()=>adminQr('TOSTADA:'+id,'tostada-pruebas-v129',{allowLegacy:true}));
 });
 test('path traversal and malformed center identifiers are rejected',()=>{
   assert.throws(()=>studentPath(STUDENT_LEGACY,'orders','../config'));
