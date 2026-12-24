@@ -6,7 +6,7 @@ const provisioning=readFileSync('gestion/multicenter.js','utf8');
 const portal=readFileSync('gestion/portal.js','utf8');
 const student=readFileSync('alumnado/firebase.js','utf8');
 const firebaseEnvironment=readFileSync('shared/firebase-config.js','utf8');
-const rules=readFileSync('firestore.rules','utf8');
+const rules=readFileSync('firestore.rules.legacy-no-desplegar','utf8');
 const studentWorker=readFileSync('alumnado/sw.js','utf8');
 const managementWorker=readFileSync('gestion/sw.js','utf8');
 
