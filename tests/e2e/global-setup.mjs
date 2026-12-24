@@ -20,7 +20,7 @@ export default async function globalSetup() {
   connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
   const user = await createUserWithEmailAndPassword(auth, email, password);
   const uid = user.user.uid;
-  const rules = await readFile('firestore.rules', 'utf8');
+  const rules = await readFile('firestore.rules.legacy-no-desplegar', 'utf8');
   const seed = JSON.parse(await readFile('gestion/seed.json', 'utf8'));
   const env = await initializeTestEnvironment({ projectId, firestore: { rules } });
   try {
