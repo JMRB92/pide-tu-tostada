@@ -37,7 +37,7 @@ test('App Check está completamente retirado de los módulos y páginas',()=>{
   for(const worker of [studentWorker,managementWorker]){
     assert.doesNotMatch(worker,/app-check-config/);
     assert.match(worker,/tostada-production-(?:alumnado|gestion)-/);
-    assert.match(worker,/206-production-1/);
+    assert.match(worker,/207-production-1/);
   }
 });
 
