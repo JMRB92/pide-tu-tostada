@@ -1,4 +1,4 @@
-const PREFIX="tostada-production-gestion-",CACHE=PREFIX+'206-production-1';
+const PREFIX="tostada-production-gestion-",CACHE=PREFIX+'207-production-1';
 const FILES=["./", "./index.html", "./style.css", "./core.js", "./tenant.js", "./firebase.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./admin.js", "./dialogs.js", "./seed.json", "./bootstrap.js", "./portal.js", "./portal-tools.js", "./multicenter.js", "./qr-local.js", "./jsqr-local.js"];
 const scope=new URL(self.registration.scope);
 const allowed=new Set(FILES.map(p=>new URL(p,scope).href));

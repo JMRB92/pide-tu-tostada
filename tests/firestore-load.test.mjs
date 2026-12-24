@@ -19,7 +19,7 @@ const studentDb=uid=>env.authenticatedContext(uid,{firebase:{sign_in_provider:'a
 const staffDb=uid=>env.authenticatedContext(uid,{email:uid+'@test.example',firebase:{sign_in_provider:'password'}}).firestore();
 
 before(async()=>{
-  env=await initializeTestEnvironment({projectId:'demo-tostada-v2',firestore:{rules:readFileSync('firestore.rules','utf8')}});
+  env=await initializeTestEnvironment({projectId:'demo-tostada-v2',firestore:{rules:readFileSync('firestore.rules.legacy-no-desplegar','utf8')}});
   await env.withSecurityRulesDisabled(async context=>{
     const db=context.firestore();
     await setDoc(ref(db,'centerDirectory',CENTER),{name:'Pruebas de carga',active:true,demo:true});

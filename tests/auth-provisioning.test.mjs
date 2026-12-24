@@ -6,9 +6,10 @@ const provisioning=readFileSync('gestion/multicenter.js','utf8');
 const portal=readFileSync('gestion/portal.js','utf8');
 const student=readFileSync('alumnado/firebase.js','utf8');
 const firebaseEnvironment=readFileSync('shared/firebase-config.js','utf8');
-const rules=readFileSync('firestore.rules','utf8');
+const rules=readFileSync('firestore.rules.legacy-no-desplegar','utf8');
 const studentWorker=readFileSync('alumnado/sw.js','utf8');
 const managementWorker=readFileSync('gestion/sw.js','utf8');
+const rootWorker=readFileSync('sw.js','utf8');
 
 test('el alta de responsables no expone la contraseña temporal y obliga a establecerla por correo',()=>{
   const body=provisioning.slice(provisioning.indexOf('export async function provision'),provisioning.indexOf('async function assign'));
@@ -37,7 +38,7 @@ test('App Check está completamente retirado de los módulos y páginas',()=>{
   for(const worker of [studentWorker,managementWorker]){
     assert.doesNotMatch(worker,/app-check-config/);
     assert.match(worker,/tostada-production-(?:alumnado|gestion)-/);
-    assert.match(worker,/206-production-1/);
+    assert.match(worker,/207-production-1/);
   }
 });
 
@@ -49,4 +50,19 @@ test('la rama conserva emuladores locales y permite el proyecto Firebase existen
   assert.match(firebaseEnvironment,/pide-tu-tostada/);
   assert.match(firebaseEnvironment,/demo-tostada-v2/);
   assert.match(JSON.parse(readFileSync('package.json','utf8')).scripts['test:rules'],/--project demo-tostada-v2/);
+});
+
+test('todas las PWA activas comprueban la última versión al abrir',()=>{
+  for(const path of ['index.html','alumnado/index.html','gestion/index.html']){
+    const html=readFileSync(path,'utf8');
+    assert.match(html,/registration\.update\(\)/);
+    assert.match(html,/updateViaCache:'none'/);
+    assert.match(html,/controllerchange/);
+  }
+  assert.match(readFileSync('index.html','utf8'),/v1\.10/);
+  assert.match(readFileSync('alumnado/index.html','utf8'),/v2\.07/);
+  assert.match(readFileSync('gestion/index.html','utf8'),/v2\.07/);
+  for(const worker of [rootWorker,studentWorker,managementWorker])assert.match(worker,/skipWaiting\(\)/);
+  assert.match(rootWorker,/CACHE=PREFIX\+'110'/);
+  for(const worker of [studentWorker,managementWorker])assert.match(worker,/207-production-1/);
 });
