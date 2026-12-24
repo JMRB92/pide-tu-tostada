@@ -1,4 +1,4 @@
-import('./portal.js?v=2060').catch(error=>{
+import('./portal.js?v=2070').catch(error=>{
   console.error('Error de inicio',error);
   const main=document.getElementById('main');
   const box=document.createElement('div');box.className='card';
